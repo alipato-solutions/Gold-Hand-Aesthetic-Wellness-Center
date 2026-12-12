@@ -1,0 +1,274 @@
+---
+import { businessInfo } from '../data/goldhands';
+---
+
+<section id="contact" class="bg-white py-20 sm:py-24 lg:py-28">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <!-- Left: Clinic Visit Details, Payments & Sister Branches -->
+      <div class="lg:col-span-5 reveal">
+        <p class="eyebrow mb-3">Visit Our Sanctuary</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-espresso leading-[1.1] mb-5">
+          Begin your <em class="italic font-normal">self-care</em> ritual
+        </h2>
+        <p class="text-sm leading-[1.8] text-espresso-soft font-light mb-8">
+          Rest a little while and let our specialists care for your skin and wellness. Walk-ins are
+          welcome, and advance reservations guarantee your preferred time slot.
+        </p>
+
+        <div class="space-y-5 border-t border-cream-deep pt-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold mb-1">
+              Angeles City Branch
+            </p>
+            <p class="text-sm text-espresso leading-relaxed">
+              {businessInfo.address}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold mb-1">
+                Operating Hours
+              </p>
+              <p class="text-sm text-espresso">Daily, 10:00 AM – 9:00 PM</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold mb-1">
+                Phone &amp; WhatsApp
+              </p>
+              <a
+                href={`tel:+${businessInfo.phoneRaw}`}
+                class="text-sm text-espresso hover:text-gold transition-colors"
+              >
+                {businessInfo.phoneDisplay}
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-gold mb-1">
+              Email &amp; Socials
+            </p>
+            <p class="text-sm text-espresso-soft">
+              <a href={`mailto:${businessInfo.email}`} class="hover:text-gold transition-colors">
+                {businessInfo.email}
+              </a>
+            </p>
+            <div class="flex flex-wrap gap-3 mt-3">
+              <a
+                href={businessInfo.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full border border-cream-deep px-4 py-1.5 text-xs text-espresso hover:border-gold hover:text-gold transition-colors"
+              >
+                Facebook Page
+              </a>
+              <a
+                href={`https://wa.me/${businessInfo.phoneRaw}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full border border-cream-deep px-4 py-1.5 text-xs text-espresso hover:border-gold hover:text-gold transition-colors"
+              >
+                WhatsApp Chat
+              </a>
+              <span class="rounded-full bg-cream px-4 py-1.5 text-xs text-espresso-soft">
+                TikTok: {businessInfo.tiktokHandle}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accepted Payments -->
+        <div class="mt-8 pt-6 border-t border-cream-deep">
+          <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso-muted mb-2.5">
+            Accepted Payment Methods
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            {businessInfo.payments.map((method) => (
+              <span class="rounded-full bg-ivory border border-cream-deep px-3 py-1 text-[11px] text-espresso-soft">
+                {method}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sister Branches -->
+        <div class="mt-7 pt-6 border-t border-cream-deep">
+          <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-espresso-muted mb-3">
+            Other Pampanga Branches
+          </p>
+          <div class="space-y-2.5 text-xs text-espresso-soft font-light">
+            {businessInfo.sisterBranches.map((branch) => (
+              <p>
+                <strong class="font-medium text-espresso">{branch.name}:</strong> {branch.address} ({branch.phone})
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Refined Interactive Booking Card -->
+      <div class="lg:col-span-7 reveal">
+        <div class="rounded-[30px] bg-cream border border-cream-deep p-7 sm:p-10 lg:p-12">
+          <div class="mb-7">
+            <p class="eyebrow text-gold mb-2">Reservation Request</p>
+            <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-espresso">
+              Book your <em class="italic font-normal">appointment</em>
+            </h3>
+            <p class="text-xs sm:text-sm text-espresso-soft font-light mt-1.5">
+              Choose your preferred treatment and send your booking directly via WhatsApp or request a callback.
+            </p>
+          </div>
+
+          <form id="booking-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="guest-name" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                  Full Name
+                </label>
+                <input
+                  id="guest-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Your name"
+                  class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="guest-phone" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                  Mobile Number
+                </label>
+                <input
+                  id="guest-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="09XX XXX XXXX"
+                  class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="guest-service" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                Preferred Treatment or Package
+              </label>
+              <select
+                id="guest-service"
+                name="service"
+                class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso focus:outline-none focus:border-gold transition-colors"
+              >
+                <option value="Choose 7 Services for ₱999">Choose 7 Services for only ₱999</option>
+                <option value="Duo Laser Acne / Whitening (₱1,299)">Duo Laser Acne + Pimple Marks / Whitening (₱1,299)</option>
+                <option value="Carbon Facial / Hydra Carbon">Carbon Laser / Hydra Carbon Facial</option>
+                <option value="HIFU 12D / 22D Max Lifting">12D / 22D Max HIFU Facial Lifting</option>
+                <option value="Lemon Bottle / Body Contouring">Lemon Bottle / Emsculpt / Exilis Contouring</option>
+                <option value="Gluta IV Drip / Push">Gluta IV Drip or Vitamin C IV Push</option>
+                <option value="Diode Laser Hair Removal">Diode Laser Hair Removal</option>
+                <option value="Massage, Spa & Nail Care">Massage, Spa &amp; Gel Manicure / Pedicure</option>
+                <option value="VIP Unlimited / Bridal Shower Package">VIP Unlimited Membership / Bridal Shower (8 Pax)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="guest-date" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                  Preferred Date
+                </label>
+                <input
+                  id="guest-date"
+                  name="date"
+                  type="date"
+                  class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso focus:outline-none focus:border-gold transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="guest-time" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                  Preferred Time
+                </label>
+                <select
+                  id="guest-time"
+                  name="time"
+                  class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso focus:outline-none focus:border-gold transition-colors"
+                >
+                  <option value="10:00 AM – 12:00 PM">Morning (10:00 AM – 12:00 PM)</option>
+                  <option value="12:00 PM – 3:00 PM">Early Afternoon (12:00 PM – 3:00 PM)</option>
+                  <option value="3:00 PM – 6:00 PM">Late Afternoon (3:00 PM – 6:00 PM)</option>
+                  <option value="6:00 PM – 8:30 PM">Evening (6:00 PM – 8:30 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="guest-notes" class="block text-[11px] uppercase tracking-[0.14em] text-espresso-muted mb-1.5">
+                Notes or Questions (Optional)
+              </label>
+              <textarea
+                id="guest-notes"
+                name="notes"
+                rows="3"
+                placeholder="Tell us your skin goals, group size, or preferred services..."
+                class="w-full rounded-xl bg-white border border-cream-deep px-4 py-3 text-sm text-espresso placeholder:text-espresso-muted/60 focus:outline-none focus:border-gold transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <button type="submit" class="btn-pill btn-pill-gold flex-1">
+                <span>Send via WhatsApp</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+              <a
+                href={businessInfo.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-pill border border-espresso/20 bg-white text-espresso hover:border-gold hover:text-gold text-center"
+              >
+                Message on Facebook
+              </a>
+            </div>
+
+            <p id="booking-feedback" class="hidden rounded-xl bg-white border border-gold-soft px-4 py-3 text-xs text-espresso leading-relaxed"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ phoneRaw: businessInfo.phoneRaw }}>
+  const form = document.getElementById('booking-form');
+  const feedback = document.getElementById('booking-feedback');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const date = String(data.get('date') || 'Flexible');
+    const time = String(data.get('time') || '');
+    const notes = String(data.get('notes') || '').trim();
+
+    const msgLines = [
+      'Hello Gold Hands Aesthetic & Wellness Center (Angeles Branch)!',
+      `Name: ${name}`,
+      `Mobile: ${phone}`,
+      `Treatment: ${service}`,
+      `Preferred Schedule: ${date} (${time})`,
+      notes ? `Notes: ${notes}` : '',
+    ].filter(Boolean);
+
+    const waUrl = `https://wa.me/${phoneRaw}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+
+    if (feedback) {
+      feedback.classList.remove('hidden');
+      feedback.innerHTML = `Your appointment details for <strong>${service}</strong> are ready! Opening WhatsApp to confirm with our Angeles City reception — or <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline text-gold font-medium">tap here if it didn't open automatically</a>.`;
+    }
+
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
+</script>

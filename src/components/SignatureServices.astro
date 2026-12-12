@@ -1,0 +1,56 @@
+---
+import { featuredPillars } from '../data/goldhands';
+---
+
+<section id="services" class="bg-cream py-20 sm:py-24 lg:py-28">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10">
+    <!-- Section Header matching reference -->
+    <div class="text-center max-w-2xl mx-auto mb-14 sm:mb-16 reveal">
+      <p class="eyebrow mb-3">Our Services</p>
+      <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-normal text-espresso leading-[1.12]">
+        Choose your <em class="italic font-normal text-espresso">treatment</em>
+      </h2>
+    </div>
+
+    <!-- 3-Column Rounded Portrait Cards matching reference -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+      {featuredPillars.map((pillar, idx) => (
+        <article
+          class="reveal group flex flex-col items-center text-center"
+          style={`transition-delay: ${idx * 90}ms`}
+        >
+          <a
+            href={pillar.anchor}
+            data-select-tab={pillar.tab}
+            class="service-pillar-link block w-full aspect-[4/5] rounded-[26px] overflow-hidden bg-cream-deep shadow-[0_14px_34px_-20px_rgba(35,30,25,0.28)] mb-6"
+          >
+            <img
+              src={pillar.image}
+              alt={pillar.title}
+              class={`h-full w-full object-cover ${pillar.imagePosition} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
+              loading="lazy"
+            />
+          </a>
+
+          <h3 class="font-editorial text-[26px] sm:text-[28px] font-normal text-espresso mb-2.5 leading-snug">
+            <a href={pillar.anchor} data-select-tab={pillar.tab} class="service-pillar-link hover:text-gold transition-colors">
+              {pillar.title}
+            </a>
+          </h3>
+
+          <p class="text-[13.5px] sm:text-sm leading-[1.7] text-espresso-soft max-w-[300px] font-light">
+            {pillar.description}
+          </p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Centered Pill CTA matching reference -->
+    <div class="mt-14 sm:mt-16 text-center reveal">
+      <a href="#contact" class="btn-pill btn-pill-gold">
+        <span>Book Appointment</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>

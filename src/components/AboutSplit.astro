@@ -1,0 +1,70 @@
+---
+import { businessInfo } from '../data/goldhands';
+---
+
+<section id="about" class="bg-white">
+  <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[600px] lg:min-h-[680px]">
+    <!-- Left Column: Crisp White Editorial Story (matches reference 50/50 split) -->
+    <div class="flex items-center justify-center px-6 sm:px-12 lg:px-16 xl:px-24 py-20 lg:py-24">
+      <div class="max-w-lg reveal">
+        <p class="eyebrow mb-4">Angeles City Aesthetic &amp; Wellness Sanctuary</p>
+
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[52px] font-normal text-espresso leading-[1.08] mb-7">
+          Leave feeling <em class="italic font-normal">radiant</em> and restored
+        </h2>
+
+        <p class="text-sm sm:text-[15px] leading-[1.85] text-espresso-soft font-light mb-5">
+          Powered by modern aesthetic technology and guided by a warm, accommodating team,
+          <strong class="font-medium text-espresso">Gold Hands Aesthetic &amp; Wellness Center</strong>
+          brings advanced facials, non-invasive HIFU lifting, painless diode laser care, and relaxing spa
+          therapies together under one calm roof in San Nicolas, Angeles City.
+        </p>
+
+        <p class="text-sm sm:text-[15px] leading-[1.85] text-espresso-soft font-light mb-8">
+          Celebrating over a year of glowing transformations across Pampanga with a
+          <strong class="font-medium text-espresso">100% client recommendation rating</strong>, our
+          mission stays heartfelt and clear: treating every guest like royalty with transparent,
+          accessible self-care packages.
+        </p>
+
+        <blockquote class="border-l-2 border-gold-light pl-4 py-0.5 mb-9">
+          <p class="font-editorial italic text-xl text-espresso">
+            &ldquo;{businessInfo.quote}&rdquo;
+          </p>
+        </blockquote>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#menu" class="btn-pill btn-pill-gold">
+            Explore Full Menu
+          </a>
+          <div class="flex items-center gap-2.5 text-xs text-espresso-muted">
+            <span class="inline-flex h-2 w-2 rounded-full bg-gold"></span>
+            <span>Walk-ins &amp; Appointments Welcome</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Full-bleed Authentic Gold Hands Team & 3D Signage Photo -->
+    <div class="relative min-h-[440px] lg:min-h-full bg-cream overflow-hidden">
+      <img
+        src="/images/fb/lobby-chandelier.jpg"
+        alt="Gold Hands Aesthetic & Wellness Center Angeles Branch care team in front of our golden lobby signage"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        loading="lazy"
+      />
+      <div
+        class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1D1712]/55 to-transparent pointer-events-none"
+        aria-hidden="true"
+      ></div>
+      <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white/95">
+        <span class="text-[11px] tracking-[0.2em] uppercase font-medium">
+          Angeles City Branch Team
+        </span>
+        <span class="rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1 text-[11px] tracking-[0.08em]">
+          100% Recommended
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,162 @@
+---
+import { businessInfo } from '../data/goldhands';
+
+const navLinks = [
+  { label: 'Home', href: '#top' },
+  { label: 'Treatments', href: '#services' },
+  { label: 'Menu & Prices', href: '#menu' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<section id="top" class="relative min-h-[620px] lg:min-h-[700px] xl:min-h-[740px] flex flex-col justify-between overflow-hidden">
+  <!-- Full-bleed luxury clinic interior backdrop -->
+  <img
+    src="/images/hero-clinic.jpg"
+    alt="Gold Hands Aesthetic & Wellness Center serene interior"
+    class="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <!-- Warm editorial left-to-right scrim for crisp white typography -->
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-[#241C16]/82 via-[#2A2018]/48 to-[#241C16]/16"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-0 bg-gradient-to-b from-[#1E1712]/45 via-transparent to-[#1E1712]/30"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Overlay Transparent Header -->
+  <header class="relative z-20 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-6 pb-4">
+    <div class="flex items-center justify-between gap-6">
+      <!-- Brand Wordmark Lockup (matching reference elegance) -->
+      <a href="#top" class="group flex items-center gap-3 text-white">
+        <span class="h-9 w-9 rounded-full overflow-hidden bg-white/95 p-0.5 shadow-sm ring-1 ring-white/40 shrink-0">
+          <img
+            src="/images/fb/logo.jpg"
+            alt="Gold Hands Logo"
+            class="h-full w-full object-contain rounded-full"
+          />
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-editorial text-2xl sm:text-[26px] font-light tracking-[0.04em] lowercase">
+            gold hands
+          </span>
+          <span class="text-[8px] sm:text-[9px] tracking-[0.26em] uppercase text-white/80 mt-0.5">
+            Aesthetic &amp; Wellness
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="text-[13px] font-normal tracking-[0.03em] text-white/90 hover:text-white transition-colors"
+          >
+            {item.label}
+          </a>
+        ))}
+        <a href="#contact" class="btn-pill btn-pill-ghost !py-2.5 !px-6 text-[13px]">
+          Book Now
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        class="lg:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-md"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden mt-4 rounded-2xl bg-[#241C16]/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl"
+    >
+      <div class="flex flex-col gap-3">
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-nav-link text-sm text-white/90 hover:text-gold-soft py-1.5 border-b border-white/10 last:border-0"
+          >
+            {item.label}
+          </a>
+        ))}
+        <a href="#contact" class="mobile-nav-link btn-pill btn-pill-gold mt-2 text-center">
+          Book Appointment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial Content (Left-aligned like reference) -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-16 sm:py-24 lg:py-28 my-auto">
+    <div class="max-w-xl">
+      <div class="inline-block mb-6">
+        <h1 class="font-editorial text-white font-light text-6xl sm:text-7xl lg:text-[86px] leading-[0.88] tracking-[-0.01em]">
+          gold hands
+        </h1>
+        <p class="mt-2 text-right text-xs sm:text-sm tracking-[0.3em] uppercase text-white/90 font-light">
+          {businessInfo.subtitle}
+        </p>
+      </div>
+
+      <p class="text-white/88 text-sm sm:text-[15.5px] leading-[1.75] font-light max-w-[460px] mb-9">
+        {businessInfo.heroIntro}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#services" class="btn-pill btn-pill-gold">
+          Explore Services
+        </a>
+        <a
+          href="#choose-7"
+          class="inline-flex items-center gap-2 text-xs sm:text-[13px] tracking-[0.06em] text-white/90 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-all px-2 py-2"
+        >
+          <span>Choose 7 for ₱999</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle bottom branch strip inside hero -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pb-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-[11px] tracking-[0.14em] uppercase text-white/75">
+      <span>Angeles City, Pampanga &middot; San Nicolas</span>
+      <span class="hidden sm:inline">{businessInfo.hours}</span>
+      <span>100% Recommended &middot; 8.5K+ Community</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    menu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

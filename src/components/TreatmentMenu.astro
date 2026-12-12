@@ -1,0 +1,189 @@
+---
+import { choose7Tiers, serviceCategories } from '../data/goldhands';
+---
+
+<section id="menu" class="bg-cream py-20 sm:py-24 lg:py-28">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10">
+    <!-- Signature Choose 7 Services for ₱999 Spotlight -->
+    <div
+      id="choose-7"
+      class="reveal rounded-[30px] bg-white border border-cream-deep/80 p-8 sm:p-10 lg:p-12 shadow-[0_20px_50px_-32px_rgba(35,30,25,0.2)] mb-20"
+    >
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-cream-deep">
+        <div class="max-w-2xl">
+          <p class="eyebrow text-gold mb-2.5">Most-Loved Signature Bundle</p>
+          <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-espresso leading-[1.1]">
+            Choose 7 Services for <em class="italic font-normal text-gold">only ₱999</em>
+          </h2>
+          <p class="text-sm text-espresso-soft font-light mt-3 leading-relaxed">
+            Mix and match facials, slimming, nails, waxing, diode laser, and spa care up to 7 service
+            points in a single pampering visit.
+          </p>
+        </div>
+        <a href="#contact" class="btn-pill btn-pill-gold shrink-0 self-start lg:self-auto">
+          <span>Reserve ₱999 Bundle</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8">
+        {choose7Tiers.map((tier, index) => (
+          <div class="rounded-2xl bg-ivory border border-cream-deep/70 p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <span class="text-[11px] font-semibold tracking-[0.14em] uppercase text-gold">
+                {tier.points}
+              </span>
+              <span class="font-editorial text-lg text-espresso-muted">0{index + 1}</span>
+            </div>
+            <ul class="space-y-1.5 text-[13px] text-espresso-soft font-light leading-snug">
+              {tier.items.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1 w-1 rounded-full bg-gold-light shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Full Curated Treatment Menu with Interactive Category Tabs -->
+    <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+      <p class="eyebrow mb-3">Treatment Menu &amp; Transparent Rates</p>
+      <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-espresso leading-[1.12]">
+        Curated care for <em class="italic font-normal">every goal</em>
+      </h2>
+    </div>
+
+    <!-- Category Pills -->
+    <div
+      role="tablist"
+      aria-label="Service Categories"
+      class="reveal flex flex-wrap items-center justify-center gap-2.5 mb-12"
+    >
+      {serviceCategories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-tab-btn={cat.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class={`menu-tab-btn rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-medium tracking-[0.03em] transition-all cursor-pointer ${
+            idx === 0
+              ? 'bg-espresso text-white shadow-sm'
+              : 'bg-white/80 text-espresso-soft hover:bg-white hover:text-espresso border border-cream-deep'
+          }`}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="reveal rounded-[28px] bg-white border border-cream-deep/80 p-6 sm:p-10 lg:p-12 shadow-[0_18px_46px_-30px_rgba(35,30,25,0.18)]">
+      {serviceCategories.map((cat, idx) => (
+        <div
+          role="tabpanel"
+          data-tab-panel={cat.id}
+          class={idx === 0 ? 'block' : 'hidden'}
+        >
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-6 mb-2 border-b border-cream-deep">
+            <div>
+              <h3 class="font-editorial text-3xl sm:text-4xl font-normal text-espresso">
+                {cat.label}
+              </h3>
+              <p class="text-sm text-espresso-soft font-light mt-1">{cat.subtitle}</p>
+            </div>
+            <span class="text-[11px] uppercase tracking-[0.16em] text-espresso-muted">
+              Angeles City Rates
+            </span>
+          </div>
+
+          <div class="divide-y divide-cream-deep/75">
+            {cat.items.map((item) => (
+              <div class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+                <div class="max-w-2xl">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h4 class="font-editorial text-[22px] sm:text-2xl font-normal text-espresso group-hover:text-gold transition-colors">
+                      {item.name}
+                    </h4>
+                    {item.tag && (
+                      <span class="rounded-full bg-cream px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold">
+                        {item.tag}
+                      </span>
+                    )}
+                  </div>
+                  {item.detail && (
+                    <p class="text-[13px] text-espresso-soft font-light mt-1 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  )}
+                </div>
+
+                <div class="sm:text-right shrink-0">
+                  <p class="font-editorial text-2xl sm:text-[26px] font-medium text-espresso leading-none">
+                    {item.price}
+                  </p>
+                  {item.packagePrice && (
+                    <p class="text-[11.5px] text-espresso-muted mt-1.5 font-normal">
+                      {item.packagePrice}
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-cream-deep flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-espresso-muted font-light">
+              Packages (5+1 Free &amp; 10+2 Free) and seasonal anniversary promos available in-clinic.
+            </p>
+            <a href="#contact" class="btn-pill btn-pill-gold !py-2.5 !px-6 text-xs">
+              Book This Treatment &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-tab-btn]');
+  const tabPanels = document.querySelectorAll<HTMLElement>('[data-tab-panel]');
+
+  function activateTab(tabId: string) {
+    tabBtns.forEach((btn) => {
+      const isActive = btn.dataset.tabBtn === tabId;
+      btn.setAttribute('aria-selected', String(isActive));
+      if (isActive) {
+        btn.className =
+          'menu-tab-btn rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-medium tracking-[0.03em] transition-all cursor-pointer bg-espresso text-white shadow-sm';
+      } else {
+        btn.className =
+          'menu-tab-btn rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-medium tracking-[0.03em] transition-all cursor-pointer bg-white/80 text-espresso-soft hover:bg-white hover:text-espresso border border-cream-deep';
+      }
+    });
+
+    tabPanels.forEach((panel) => {
+      const isActive = panel.dataset.tabPanel === tabId;
+      panel.classList.toggle('hidden', !isActive);
+      panel.classList.toggle('block', isActive);
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.tabBtn;
+      if (id) activateTab(id);
+    });
+  });
+
+  // Allow 3-card pillar links above to jump directly to the matching menu category
+  document.querySelectorAll<HTMLAnchorElement>('.service-pillar-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const tab = link.dataset.selectTab;
+      if (tab) activateTab(tab);
+    });
+  });
+</script>

@@ -1,0 +1,90 @@
+---
+import { businessInfo } from '../data/goldhands';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-espresso-deep text-white/80">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand Seal -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3.5 mb-4">
+          <div class="h-12 w-12 rounded-full bg-white p-1 shrink-0 ring-1 ring-gold-light/40 overflow-hidden">
+            <img
+              src="/images/fb/logo.jpg"
+              alt="Gold Hands Official Logo"
+              class="h-full w-full object-contain rounded-full"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="font-editorial text-3xl font-light text-white leading-none lowercase">
+              gold hands
+            </p>
+            <p class="text-[9px] tracking-[0.26em] uppercase text-gold-soft mt-1">
+              {businessInfo.subtitle}
+            </p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-[13px] leading-[1.8] text-white/65 font-light max-w-sm">
+          {businessInfo.tagline} Serving Angeles City &amp; Pampanga with modern aesthetic care and
+          heartfelt wellness rituals.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold-soft mb-4">Explore</p>
+        <ul class="space-y-2.5 text-xs sm:text-[13px] font-light">
+          <li><a href="#services" class="hover:text-white transition-colors">Signature Treatments</a></li>
+          <li><a href="#choose-7" class="hover:text-white transition-colors">Choose 7 for ₱999</a></li>
+          <li><a href="#menu" class="hover:text-white transition-colors">Full Menu &amp; Rates</a></li>
+          <li><a href="#gallery" class="hover:text-white transition-colors">Real Results &amp; Clinic</a></li>
+          <li><a href="#about" class="hover:text-white transition-colors">Our Story</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="md:col-span-4">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold-soft mb-4">Angeles City Branch</p>
+        <ul class="space-y-2.5 text-xs sm:text-[13px] font-light text-white/70">
+          <li>{businessInfo.shortAddress}</li>
+          <li>{businessInfo.hours}</li>
+          <li>
+            <a href={`tel:+${businessInfo.phoneRaw}`} class="hover:text-white transition-colors">
+              {businessInfo.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${businessInfo.email}`} class="hover:text-white transition-colors">
+              {businessInfo.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/50">
+      <p>&copy; {year} Gold Hands Aesthetic &amp; Wellness Center &mdash; Angeles Branch. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a
+          href={businessInfo.facebookUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-gold-soft transition-colors"
+        >
+          Facebook
+        </a>
+        <a
+          href={`https://wa.me/${businessInfo.phoneRaw}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-gold-soft transition-colors"
+        >
+          WhatsApp
+        </a>
+        <span>TikTok {businessInfo.tiktokHandle}</span>
+      </div>
+    </div>
+  </div>
+</footer>

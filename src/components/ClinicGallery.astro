@@ -1,0 +1,123 @@
+---
+import { galleryItems, businessInfo } from '../data/goldhands';
+---
+
+<section id="gallery" class="bg-white py-20 sm:py-24 lg:py-28">
+  <div class="max-w-6xl mx-auto px-6 sm:px-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+      <div class="max-w-xl">
+        <p class="eyebrow mb-3">Inside Gold Hands Angeles</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-normal text-espresso leading-[1.1]">
+          Real results &amp; <em class="italic font-normal">clinic moments</em>
+        </h2>
+      </div>
+      <a
+        href={businessInfo.facebookUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-gold hover:text-gold-dark transition-colors"
+      >
+        <span>Follow on Facebook</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- 3x2 Curated Editorial Gallery of Real Gold Hands Photos -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+      {galleryItems.map((item, idx) => (
+        <figure
+          class="reveal group relative rounded-[24px] overflow-hidden bg-cream border border-cream-deep/60 shadow-[0_12px_30px_-22px_rgba(35,30,25,0.28)] cursor-pointer gallery-card"
+          style={`transition-delay: ${(idx % 3) * 80}ms`}
+          data-lightbox-src={item.image}
+          data-lightbox-title={item.title}
+          data-lightbox-caption={item.caption}
+        >
+          <div class={`aspect-[4/4.2] overflow-hidden ${item.fit === 'contain' ? 'bg-[#FAF6EF] p-2' : 'bg-ivory'}`}>
+            <img
+              src={item.image}
+              alt={`${item.title} — Gold Hands Aesthetic & Wellness Center`}
+              class={`h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                item.fit === 'contain' ? 'object-contain' : 'object-cover object-center'
+              }`}
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="p-5 bg-white">
+            <p class="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-gold mb-1">
+              {item.label}
+            </p>
+            <h3 class="font-editorial text-2xl font-normal text-espresso leading-snug">
+              {item.title}
+            </h3>
+            <p class="text-[13px] text-espresso-soft font-light mt-1">
+              {item.caption}
+            </p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  <!-- Minimal Lightbox Modal -->
+  <div
+    id="gallery-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1B1612]/88 backdrop-blur-md p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Gallery preview"
+  >
+    <div class="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close preview"
+        class="absolute top-4 right-4 z-10 h-10 w-10 rounded-full bg-[#1B1612]/70 text-white hover:bg-[#1B1612] flex items-center justify-center transition-colors cursor-pointer"
+      >
+        &times;
+      </button>
+      <div class="bg-ivory max-h-[72vh] overflow-hidden flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[72vh] w-auto object-contain" />
+      </div>
+      <div class="p-6 text-center">
+        <h4 id="lightbox-title" class="font-editorial text-2xl text-espresso"></h4>
+        <p id="lightbox-caption" class="text-sm text-espresso-soft font-light mt-1"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const modal = document.getElementById('gallery-lightbox');
+  const closeBtn = document.getElementById('lightbox-close');
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('lightbox-title');
+  const captionEl = document.getElementById('lightbox-caption');
+
+  function closeLightbox() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll<HTMLElement>('.gallery-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!modal || !imgEl || !titleEl || !captionEl) return;
+      imgEl.src = card.dataset.lightboxSrc || '';
+      imgEl.alt = card.dataset.lightboxTitle || '';
+      titleEl.textContent = card.dataset.lightboxTitle || '';
+      captionEl.textContent = card.dataset.lightboxCaption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
